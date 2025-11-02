@@ -1,0 +1,231 @@
+<!doctype html>
+<html class="no-js is_dark" lang="zxx">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="csrf-token" content="{{ csrf_token() }}">
+    <meta http-equiv="x-ua-compatible" content="ie=edge">
+
+    <!--SEO-->
+    <title>{{ $basicInfo?->meta_title ?? 'schoolmathematics' }} </title>
+    <meta name="description" content="{{ $basicInfo?->meta_desc ?? '' }}">
+    <meta name="keywords" content="{{ $basicInfo?->meta_keyword ?? '' }}">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <!-- Open Graph (Facebook, LinkedIn) -->
+    <meta property="og:title" content="{{ $basicInfo?->meta_title ?? 'schoolmathematics' }}">
+    <meta property="og:description" content="{{ $basicInfo?->meta_desc ?? '' }}">
+
+    @if($basicInfo?->meta_image)
+    <meta property="og:image" content="{{ asset($basicInfo->meta_image) }}">
+    <meta name="twitter:image" content="{{ asset($basicInfo->meta_image) }}">
+    @endif
+
+    <meta property="og:url" content="https://schoolmathematics.com.bd/">
+    <meta property="og:type" content="website">
+
+    <!-- Twitter Meta Tags -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="{{ $basicInfo?->meta_title ?? 'schoolmathematics' }}">
+    <meta name="twitter:description" content="{{ $basicInfo?->meta_desc ?? '' }}">
+
+    <!--Fav Icon-->
+    <link rel="shortcut icon" type="image/x-icon"
+        href="{{ asset($basicInfo?->fav_icon ?? 'frontend/img/favicon.ico') }}">
+
+    <!-- CSS here -->
+    <link rel="stylesheet" href="{{ asset('frontend/css/bootstrap.min.css') }}">
+    <link rel="stylesheet" href="{{ asset('frontend/css/animate.min.css') }}">
+    <link rel="stylesheet" href="{{ asset('frontend/css/aos.min.css') }}">
+    <link rel="stylesheet" href="{{ asset('frontend/css/magnific-popup.css') }}">
+    <link rel="stylesheet" href="{{ asset('frontend/css/icofont.min.css') }}">
+    <link rel="stylesheet" href="{{ asset('frontend/css/slick.css') }}">
+    <link rel="stylesheet" href="{{ asset('frontend/css/swiper-bundle.min.css') }}">
+    <link rel="stylesheet" href="{{ asset('frontend/css/plugins_plyr.css') }}">
+    <link rel="stylesheet" href="{{ asset('frontend/css/style.css') }}">
+    <link rel="stylesheet" href="{{ asset('frontend/css/progress.css') }}">
+    <link href="{{ asset('frontend/css/toastify.min.css') }}" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+        integrity="sha512-SnH5WK+bZxgPHs44uWIX+LLJAJ9/2PkPKZ5QiAj6Ta86w+fsb2TkcmfRyVX3pBnMFcV7oQPJkl9QevSCWr3W6A=="
+        crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+    {{-- toastr.js --}}
+    <link rel="stylesheet" href="//cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/toastr.min.css">
+
+    <style>
+    .wish-active {
+        color: red !important;
+    }
+
+    .modal-dialog {
+        width: 500px !important;
+    }
+
+    @media (max-width: 576px) {
+        .modal-dialog {
+            width: 95% !important;
+            margin: 0.5rem auto;
+        }
+    }
+
+    .modal-body p,
+    .modal-body h1,
+    .modal-body h2,
+    .modal-body h3,
+    .modal-body h4,
+    .modal-body h5,
+    .modal-body h6,
+    .modal-body span,
+    .modal-body li {
+        color: #0b0b0b;
+    }
+    </style>
+
+    @stack('css')
+</head>
+
+<body class="body__wrapper" @yield('context')>
+    <div id="loader" class="LoadingOverlay d-none">
+        <div class="Line-Progress">
+            <div class="indeterminate"></div>
+        </div>
+    </div>
+
+    <main class="main_wrapper overflow-hidden">
+
+        <!-- User Agreement Modal -->
+        <div class="modal fade" id="userAgreementModal" tabindex="-1" aria-labelledby="userAgreementModalLabel"
+            aria-hidden="true">
+            <div class="modal-dialog modal-lg modal-dialog-scrollable">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h5 class="modal-title" id="userAgreementModalLabel">User Agreement & Terms of Service</h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                    </div>
+
+                    <div class="modal-body">
+                        {!! $basicInfo?->agreement_text ?? '' !!}
+                    </div>
+
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Decline</button>
+                        <button type="button" class="btn btn-primary" id="acceptAgreement">Accept & Continue</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        @include('Frontend.includes.header')
+
+        <!-- theme fixed shadow -->
+        <div>
+            <div class="theme__shadow__circle"></div>
+            <div class="theme__shadow__circle shadow__right"></div>
+        </div>
+
+        @yield('content')
+
+        @include('Frontend.includes.footer')
+    </main>
+
+    <!-- JS here -->
+    <script src="{{ asset('frontend/js/vendor/modernizr-3.5.0.min.js') }}"></script>
+    <script src="{{ asset('frontend/js/vendor/jquery-3.6.0.min.js') }}"></script>
+    <script src="{{ asset('frontend/js/popper.min.js') }}"></script>
+    <script src="{{ asset('frontend/js/bootstrap.min.js') }}"></script>
+    <script src="{{ asset('frontend/js/isotope.pkgd.min.js') }}"></script>
+    <script src="{{ asset('frontend/js/slick.min.js') }}"></script>
+    <script src="{{ asset('frontend/js/jquery.meanmenu.min.js') }}"></script>
+    <script src="{{ asset('frontend/js/ajax-form.js') }}"></script>
+    <script src="{{ asset('frontend/js/wow.min.js') }}"></script>
+    <script src="{{ asset('frontend/js/jquery.scrollUp.min.js') }}"></script>
+    <script src="{{ asset('frontend/js/imagesloaded.pkgd.min.js') }}"></script>
+    <script src="{{ asset('frontend/js/jquery.magnific-popup.min.js') }}"></script>
+    <script src="{{ asset('frontend/js/waypoints.min.js') }}"></script>
+    <script src="{{ asset('frontend/js/jquery.counterup.min.js') }}"></script>
+    <script src="{{ asset('frontend/js/plugins.js') }}"></script>
+    <script src="{{ asset('frontend/js/swiper-bundle.min.js') }}"></script>
+    <script src="{{ asset('frontend/js/plugin_plyr.js') }}"></script>
+    <script src="{{ asset('frontend/js/main.js') }}"></script>
+    <script src="{{ asset('frontend/js/toastify-js.js') }}"></script>
+    <script src="{{ asset('frontend/js/config.js') }}"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script src="//cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/toastr.min.js"></script>
+
+    <script>
+    @if(Session::has('success'))
+    toastr.options = {
+        "closeButton": true,
+        "progressBar": true
+    };
+    toastr.success("{{ session('success') }}");
+    @endif
+
+    @if(Session::has('error'))
+    toastr.options = {
+        "closeButton": true,
+        "progressBar": true
+    };
+    toastr.error("{{ session('error') }}");
+    @endif
+
+    @if(Session::has('info'))
+    toastr.options = {
+        "closeButton": true,
+        "progressBar": true
+    };
+    toastr.info("{{ session('info') }}");
+    @endif
+
+    @if(Session::has('warning'))
+    toastr.options = {
+        "closeButton": true,
+        "progressBar": true
+    };
+    toastr.warning("{{ session('warning') }}");
+    @endif
+    </script>
+
+    <script>
+    $(document).ready(function() {
+        $('.wishlist').click(function() {
+            var course_id = $(this).data('course-id');
+            let $this = $(this);
+            $.ajax({
+                url: "{{ route('add-to-wish') }}",
+                type: "POST",
+                data: {
+                    course_id: course_id,
+                    _token: "{{ csrf_token() }}"
+                },
+                success: function(response) {
+                    if (response.status === 'success') {
+                        if (response.action === 'add') $this.find('i').addClass(
+                            'wish-active');
+                        else if (response.action === 'remove') $this.find('i').removeClass(
+                            'wish-active');
+                        toastr.success(response.message);
+                    }
+                    if (response.status === 'error') toastr.error(response.message);
+                },
+                error: function() {
+                    toastr.error('Please login to add to wishlist');
+                }
+            });
+        });
+    });
+    </script>
+
+    <script>
+    document.getElementById("acceptAgreement").addEventListener("click", function() {
+        successToast("You have accepted the user agreement.");
+        const modal = bootstrap.Modal.getInstance(document.getElementById("userAgreementModal"));
+        modal.hide();
+    });
+    </script>
+
+    @stack('js')
+
+</body>
+
+</html>
